@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recycle AI – Smart Recycling Assistant</title>
+<meta name="claude:search" content="Interactive animated teaching simulation of a PictoBlox AI recycling project. Step through camera, object detection, waste classification, ChatGPT report, recycling score and history. Dark green AI dashboard with an Arabic teacher panel.">
+<style>
+:root{color-scheme:dark;--bg:#070d0b;--card:#0e1a16;--bd:#1f3a30;--tx:#e6f5ee;--mut:#8fb0a2;--g:#2ee59d;--warn:#ffb84d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 20% 0,#12372b 0,transparent 50%),radial-gradient(ellipse at 90% 100%,#0d2a3a 0,transparent 45%),var(--bg);color:var(--tx);font:15px/1.5 'Segoe UI',Tahoma,system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1280px;margin:auto;padding:16px}
+h1{margin:0;font-size:30px;letter-spacing:.5px}h1 span{color:var(--g);text-shadow:0 0 18px var(--g)}
+.sub{color:var(--g);font-weight:600}.mut{color:var(--mut)}
+header p{margin:4px 0 0;color:var(--mut);max-width:900px}
+#flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 8px}
+.chip{background:var(--card);border:1px solid var(--bd);color:var(--mut);border-radius:12px;padding:6px 9px;font:inherit;font-size:12px;cursor:pointer;display:flex;gap:5px;align-items:center;transition:.3s}
+.chip b{background:var(--bd);border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:11px;color:var(--tx)}
+.chip:disabled{opacity:.4;cursor:default}
+.chip.ok{color:var(--tx);border-color:#2a6b53}.chip.ok b{background:#1d7a58}
+.chip.act{color:#fff;border-color:var(--g);box-shadow:0 0 18px #2ee59d88;transform:translateY(-2px)}.chip.act b{background:var(--g);color:#032}
+.ar{width:16px;height:2px;background:var(--bd);position:relative}
+.ar.on{background:var(--g)}.ar.on::after{content:"";position:absolute;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--g);box-shadow:0 0 10px var(--g);animation:mv 1s linear infinite}
+@keyframes mv{from{left:-4px}to{left:100%}}
+.prog{height:6px;background:var(--bd);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#14b878,var(--g));transition:width .6s;box-shadow:0 0 12px var(--g)}
+.main{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:14px;margin-top:14px}
+@media(max-width:1000px){.main{grid-template-columns:1fr}}
+.pnl{background:linear-gradient(180deg,#10201a,var(--card));border:1px solid var(--bd);border-radius:16px;padding:14px;box-shadow:0 0 0 1px #2ee59d10,0 10px 30px #0006}
+.pnl h4{margin:0 0 8px;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--g)}
+#stt{font-size:20px;margin:0 0 10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.btn{background:#143026;color:var(--tx);border:1px solid #2a6b53;border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer;transition:.2s}
+.btn:hover:not(:disabled){background:#1b4a39;box-shadow:0 0 12px #2ee59d55;transform:translateY(-1px)}
+.btn:disabled{opacity:.4;cursor:default}.btn.sm{padding:4px 10px;font-size:13px}.btn.on,.btn.pri{background:var(--g);color:#032;border-color:var(--g);font-weight:700}
+.btn.bad{border-color:#ff6b6b;color:#ff9a9a}
+select{background:#0a1511;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:4px}
+.cam{position:relative;min-height:250px;border:2px solid var(--g);border-radius:16px;background:radial-gradient(circle at 50% 40%,#173128,#08120e);overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:inset 0 0 40px #2ee59d33,0 0 20px #2ee59d22}
+.scan{position:absolute;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--g),transparent);box-shadow:0 0 18px var(--g);animation:sc 2.2s linear infinite;top:0}
+@keyframes sc{to{top:100%}}
+.rec{position:absolute;top:10px;left:14px;font-size:12px;color:#ff8080;display:flex;gap:6px;align-items:center}.rec i{width:9px;height:9px;border-radius:50%;background:#ff4d4d;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.2}}
+.big{font-size:84px;font-weight:800;color:var(--g);text-shadow:0 0 30px var(--g)}
+.objs{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;padding:22px 10px 10px;position:relative}
+.ob{position:relative;padding:16px 12px 8px;border:2px solid transparent;border-radius:10px;text-align:center;transition:.4s}
+.ob .em{font-size:46px}.mini .ob{padding:6px}.mini .em{font-size:34px}
+.lb{position:absolute;top:-12px;left:-2px;background:var(--g);color:#032;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;opacity:0;white-space:nowrap;transition:.4s}
+.ob.det{border-color:var(--g);box-shadow:0 0 16px var(--g)}.ob.det .lb{opacity:1}
+.x{position:absolute;top:-4px;right:-4px;width:18px;height:18px;border-radius:50%;background:#2a1414;color:#ff8080;font-size:13px;line-height:17px;text-align:center;cursor:pointer;z-index:2}
+.lst{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:10px;align-items:center;background:#0a1511;border:1px solid var(--bd);border-radius:10px;padding:7px 10px;min-height:38px;transition:.3s}
+.row>i{font-style:normal;width:22px;height:22px;border-radius:6px;background:var(--bd);display:grid;place-items:center;font-size:12px;flex:none}
+.row.hl{border-color:var(--g);background:#12342a;box-shadow:0 0 14px #2ee59d66}.row.in{animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateX(-40px) scale(.9)}}
+.bg{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:700;color:var(--c);border:1px solid var(--c);background:#0006}
+.code{font:13px/1.6 Consolas,monospace;background:#08120e;border:1px solid var(--bd);border-radius:10px;padding:10px;color:#a8f0cf;margin-top:10px}
+.rule{padding:6px 10px;border-left:3px solid var(--bd);margin:5px 0;color:var(--mut);font-size:13px;transition:.3s}
+.rule.hit{border-color:var(--g);color:#fff;background:#12342a;transform:translateX(6px)}
+.dlg{border-color:var(--warn);box-shadow:0 0 20px #ffb84d33;animation:in .4s}.dlg p{margin:6px 0}
+.chat{background:#08120e;border-radius:10px;padding:10px;min-height:200px;max-height:340px;overflow:auto;white-space:pre-wrap;font-size:13px}
+pre{margin:0;white-space:pre-wrap;font:12px/1.6 Consolas,monospace;color:#a8f0cf}
+.note{font-size:12px;color:var(--warn);margin-top:8px}
+.pkt{position:absolute;background:var(--g);color:#032;font-weight:700;font-size:12px;border-radius:8px;padding:3px 8px;animation:fly 1.8s forwards;z-index:3}
+@keyframes fly{from{left:10px;top:40px;opacity:1}to{left:70%;top:40px;opacity:0}}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid var(--bd);text-align:left;font-size:14px}
+tr.hid{opacity:0}tr.show{animation:in .5s}
+.tot{font-size:22px;margin-top:10px}.tot b{color:var(--g);font-size:34px;text-shadow:0 0 16px var(--g)}
+.bc{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.bc span{border:1px dashed var(--bd);border-radius:8px;padding:4px 10px;font-size:13px;color:var(--mut);transition:.4s}.bc span.on{border:1px solid var(--g);color:var(--g);box-shadow:0 0 12px #2ee59d66}
+.score{font-size:110px;font-weight:800;color:var(--g);text-align:center;text-shadow:0 0 40px var(--g)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font:13px Consolas,monospace}.kv b{color:var(--g)}
+#ar{direction:rtl;text-align:right;font-size:16px;line-height:1.9;background:#0b1d17;border-radius:10px;padding:10px;border:1px solid #2a6b53}
+.tag{display:inline-block;font-size:11px;color:var(--warn);border:1px solid #6b4a1a;border-radius:6px;padding:1px 8px;margin-bottom:8px}
+.side>.pnl{margin-bottom:12px}
+.ctl{position:sticky;bottom:0;margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;padding:10px;background:#0b1511ee;border:1px solid var(--bd);border-radius:14px;backdrop-filter:blur(8px)}
+.sum{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;font-size:16px;margin:8px 0 14px}.sum span{background:#12342a;border:1px solid var(--g);border-radius:10px;padding:6px 12px}
+.leg{display:grid;gap:8px;font-size:13px}
+</style></head><body><div class="wrap">
+<header><h1><span>Recycle</span> AI</h1><div class="sub">Smart Recycling Assistant</div>
+<p>An educational simulation of a real PictoBlox project: the camera detects objects, the program classifies the waste, asks ChatGPT for advice, calculates a recycling score and saves it in a history list.</p></header>
+<div id="flow"></div><div class="prog"><i id="pg"></i></div>
+<div class="main"><div class="pnl"><h2 id="stt"></h2><div id="sim"></div></div>
+<div class="side">
+<div class="pnl"><span class="tag" id="tag"></span><h4>Step explanation</h4><div id="en"></div><div class="kv" style="margin-top:10px"><span class="mut">Data in</span><b id="inp"></b><span class="mut">Output</span><b id="out"></b></div></div>
+<div class="pnl" id="tm"><h4>Teaching Mode · شرح للمعلم</h4><div id="ar" lang="ar"></div></div>
+<div class="pnl"><h4>Variables</h4><div class="kv" id="vars"></div></div>
+</div></div>
+<div class="ctl"><button class="btn" id="bp" onclick="go(cur-1)">◀ Previous</button><button class="btn pri" id="bn" onclick="go(cur+1)">Next ▶</button><button class="btn" id="br" onclick="go(cur)">↻ Replay step</button><button class="btn" onclick="newOp()">⟲ Restart Simulation</button><button class="btn" id="ba" onclick="playAuto()">⏵ Auto Play</button><button class="btn" id="bz" onclick="togglePause()" disabled>⏸ Pause</button><button class="btn" onclick="tgl()">🎓 Teaching Mode</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const E={bottle:'🧴','cell phone':'📱',fork:'🍴',apple:'🍎',book:'📕',banana:'🍌',cup:'☕',laptop:'💻',orange:'🍊',person:'🧍',chair:'🪑',knife:'🔪',spoon:'🥄',cake:'🍰',tv:'📺',keyboard:'⌨️',car:'🚗',dog:'🐕','wine glass':'🍷',plate:'🍽️',bowl:'🥣'};
+const SC={A:['bottle','fork','cell phone','apple'],B:['book','banana','cup'],C:['laptop','bottle','orange'],D:['person','chair','cell phone']};
+const FOOD='banana,apple,sandwich,orange,broccoli,carrot,hot dog,pizza,donut,cake'.split(','),ASK='bottle,cup,plate,bowl,wine glass,fork,knife,spoon'.split(','),EL='cell phone,laptop,tv,keyboard,mouse,remote,microwave,oven,toaster,refrigerator,blender,hair drier'.split(',');
+const RULES=['IF object = book → Paper','ELSE IF food (apple, banana, orange…) → Organic Waste','ELSE IF kitchenware (bottle, cup, plate, bowl, wine glass, fork, knife, spoon) → ask the user about the material','ELSE IF electronic (cell phone, laptop, tv…) → Electronic Waste (Coming Soon)','ELSE → Not a waste item'];
+const rule=o=>o=='book'?[0,'Paper']:FOOD.includes(o)?[1,'Organic Waste']:ASK.includes(o)?[2,'?']:EL.includes(o)?[3,'Electronic Waste']:[4,'Not a waste item'];
+const PTS={Paper:10,Plastic:10,Metal:15,Glass:15,'Organic Waste':5,'Electronic Waste':0,'Not a waste item':0,'Needs Review':0};
+const COL={Paper:'#5ac8fa',Plastic:'#ffd24d',Metal:'#b0bec5',Glass:'#4de2d0','Organic Waste':'#7ddc5a','Electronic Waste':'#c08bff','Not a waste item':'#8a9a94','Needs Review':'#ff9a5a'};
+const INFO={Paper:['Yes','Keep it dry. Remove plastic covers.','It saves trees and water.'],Plastic:['Yes','Empty it, rinse it and remove the cap.','It reduces plastic pollution and saves oil.'],Metal:['Yes','Clean it and keep it separate.','Metal can be melted and used again, which saves energy.'],Glass:['Yes','Rinse it and handle it carefully.','Glass can be recycled many times.'],'Organic Waste':['Yes, by composting','Put it in a compost bin.','It becomes natural fertilizer.'],'Electronic Waste':['Not supported yet (Coming Soon)','Take it to an e-waste collection center.','It keeps harmful materials out of nature.'],'Not a waste item':['No','Keep using it.','Reusing creates less waste.'],'Needs Review':['Not sure','Ask a teacher or check the local rules.','Checking avoids using the wrong bin.']};
+const NAMES=['Camera Activation','Object Detection','Store Detected Objects','Waste Classification','Material Identification','AI Recycling Guide','Calculate Recycling Score','Show Score','Save Recycling History','View / Clear History'];
+const IC=['📷','🎯','📋','🗂️','🧪','🤖','🧮','🏆','💾','📜'];
+const ico=o=>E[o]||'📦',bd=c=>`<span class="bg" style="--c:${COL[c]||'#888'}">${c}</span>`;
+let S,H=[],cur=0,max=0,TM=[],done=false,auto=false,paused=false;
+function reset(){S={objs:[...SC.A],sc:'A',cats:[],idx:0,score:0,sess:0,pid:'—',saved:false,line:'',conf:[]}}
+const T=(f,ms)=>{TM.push(setTimeout(f,ms))},clr=()=>{TM.forEach(clearTimeout);TM=[]},setSim=h=>$('sim').innerHTML=h;
+const cat=i=>(!S.cats[i]||S.cats[i]=='?')?'Needs Review':S.cats[i];
+const rep=()=>S.objs.map((o,i)=>`(Object: ${o} - Category: ${cat(i)})`).join(' ');
+function fin(force){done=true;upd();if(force)T(()=>go(cur+1),500);else if(auto&&!paused&&cur<10)T(()=>go(cur+1),1800)}
+function go(n){if(n<0||n>10)return;clr();cur=n;max=Math.max(max,n);done=false;render()}
+function jump(i){if(i<=max)go(i)}
+function newOp(){clr();reset();cur=0;max=0;done=false;render()}
+function playAuto(){auto=true;paused=false;if(cur==10){newOp()}else if(done)T(()=>go(cur+1),600);upd()}
+function togglePause(){paused=!paused;if(!paused&&done&&cur<10)T(()=>go(cur+1),600);upd()}
+function tgl(){const e=$('tm');e.style.display=e.style.display=='none'?'':'none'}
+function render(){const s=STEPS[cur];$('stt').textContent=cur<10?`Stage ${cur+1}: ${NAMES[cur]}`:'Final Summary';$('en').textContent=s.en;$('ar').textContent=s.ar;$('inp').textContent=s.inp;$('out').textContent=s.out;$('tag').textContent=s.tag;s.run();upd()}
+function upd(){
+ $('flow').innerHTML=NAMES.map((n,i)=>`<button class="chip ${i==cur?'act':i<cur?'ok':''}" onclick="jump(${i})" ${i>max?'disabled':''}><b>${i+1}</b>${IC[i]} ${n}</button>`+(i<9?`<div class="ar ${i==cur?'on':''}"></div>`:'')).join('');
+ $('pg').style.width=Math.min(10,cur+(done?1:0))*10+'%';
+ $('bp').disabled=cur==0;$('bn').disabled=!done||cur==10;$('bz').disabled=!auto;$('bz').textContent=paused?'⏵ Resume':'⏸ Pause';$('ba').textContent=auto?'⏵ Auto Play (on)':'⏵ Auto Play';
+ const a=cur>=2;$('vars').innerHTML=[['ObjectCount',a?S.objs.length:'—'],['CurrentIndex',cur>=2&&cur<=6?S.idx:'—'],['RecyclingScore',cur<6?0:S.score],['SessionScore',cur>=7?S.sess:'—'],['Process ID',cur>=8?S.pid:'—']].map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join('')}
+function ty(el,txt,k,cb){el.textContent=txt.slice(0,k);el.scrollTop=1e5;if(k<txt.length)T(()=>ty(el,txt,k+4,cb),14);else cb()}
+/* Stage 0 */
+function r0(){setSim(`<div class="cam"><div class="scan"></div><div class="rec"><i></i> CAMERA ON (simulated)</div><div class="big" id="cd">5</div><div>Analyzing camera image...</div></div><p class="mut">No real webcam is used. This is a classroom simulation with sample objects.</p>`);
+ for(let i=4;i>=0;i--)T(()=>$('cd').textContent=i,(5-i)*1000);T(()=>fin(true),5000)}
+/* Stage 1 */
+function redo(){clr();done=false;r1();upd()}
+function pick(k){S.sc=k;S.objs=[...SC[k]];redo()}
+function addO(){if(S.objs.length<6){S.objs.push($('add').value);redo()}}
+function rm(i){S.objs.splice(i,1);redo()}
+function r1(){setSim(`<div class="bar">${Object.keys(SC).map(k=>`<button class="btn sm ${S.sc==k?'on':''}" onclick="pick('${k}')">Scene ${k}</button>`).join('')}</div>
+<div class="bar"><span class="mut">Add object:</span><select id="add">${Object.keys(E).map(o=>`<option>${o}</option>`).join('')}</select><button class="btn sm" onclick="addO()">+ Add</button><button class="btn sm" onclick="redo()">↻ Detect again</button></div>
+<div class="cam"><div class="scan"></div><div class="objs">${S.objs.map((o,i)=>`<div class="ob" id="o${i}"><div class="x" onclick="rm(${i})" title="Remove">×</div><span class="lb">${o} <b></b></span><div class="em">${ico(o)}</div></div>`).join('')||'<span class="mut">Scene is empty – add an object</span>'}</div></div>
+<div class="tot" style="font-size:16px">Detected objects: <b id="tot">0</b> <span class="mut">· Scenes: A bottle+fork+phone+apple · B book+banana+cup · C laptop+bottle+orange · D person+chair+phone</span></div>`);
+ S.conf=S.objs.map(()=>80+Math.floor(Math.random()*19));
+ S.objs.forEach((o,i)=>T(()=>{const e=$('o'+i);e.classList.add('det');e.querySelector('b').textContent=S.conf[i]+'%';$('tot').textContent=i+1},800+i*700));
+ if(S.objs.length)T(()=>fin(),900+S.objs.length*700)}
+/* Stage 2 */
+function r2(){const n=S.objs.length;S.idx=1;
+ setSim(`<div class="two"><div class="pnl"><h4>Camera</h4><div class="objs mini">${S.objs.map((o,i)=>`<div class="ob" id="m${i}"><div class="em">${ico(o)}</div></div>`).join('')}</div><div class="code">ObjectCount = ${n}<br>CurrentIndex = 1<br>repeat ObjectCount:<br>&nbsp; add (class of object (CurrentIndex)) to DetectedObjects<br>&nbsp; change CurrentIndex by 1</div></div><div class="pnl"><h4>DetectedObjects</h4><div class="lst" id="L"></div></div></div>`);
+ S.objs.forEach((o,i)=>T(()=>{S.idx=i+1;upd();document.querySelectorAll('.ob.det').forEach(e=>e.classList.remove('det'));$('m'+i).classList.add('det');$('L').insertAdjacentHTML('beforeend',`<div class="row in"><i>${i+1}</i>${ico(o)} ${o}</div>`)},700+i*1000));
+ T(()=>fin(),900+n*1000)}
+/* Stage 3 */
+function r3(){S.cats=S.objs.map(()=>'');
+ setSim(`<div class="two"><div class="pnl"><h4>DetectedObjects</h4><div class="lst">${S.objs.map((o,i)=>`<div class="row" id="a${i}"><i>${i+1}</i>${ico(o)} ${o}</div>`).join('')}</div></div><div class="pnl"><h4>WasteCategories</h4><div class="lst">${S.objs.map((o,i)=>`<div class="row" id="b${i}"><i>${i+1}</i><span></span></div>`).join('')}</div></div></div><div class="pnl"><h4>IF / ELSE decision</h4>${RULES.map((t,i)=>`<div class="rule" id="r${i}">${t}</div>`).join('')}</div>`);
+ S.objs.forEach((o,i)=>T(()=>{S.idx=i+1;document.querySelectorAll('.hl').forEach(e=>e.classList.remove('hl'));document.querySelectorAll('.hit').forEach(e=>e.classList.remove('hit'));const[k,c]=rule(o);S.cats[i]=c;$('a'+i).classList.add('hl');$('b'+i).classList.add('hl');$('b'+i).querySelector('span').innerHTML=c=='?'?'<em class="mut">❓ ask user for material (next stage)</em>':bd(c);$('r'+k).classList.add('hit');upd()},600+i*1500));
+ T(()=>fin(),900+S.objs.length*1500)}
+/* Stage 4 */
+function r4(){S.objs.forEach((o,i)=>{if(rule(o)[1]=='?')S.cats[i]='?'});ask()}
+function mat(i,m){S.cats[i]=m=='Other'?'Needs Review':m;S.idx=i+1;ask()}
+function ask(){const i=S.cats.indexOf('?');
+ const L=`<div class="pnl"><h4>WasteCategories</h4><div class="lst">${S.objs.map((o,j)=>`<div class="row ${j==i?'hl':''}"><i>${j+1}</i>${ico(o)} ${o} → ${S.cats[j]=='?'?'<em class="mut">❓ waiting</em>':bd(cat(j))}</div>`).join('')}</div></div>`;
+ if(i<0){setSim(`<div class="two">${L}<div class="pnl"><h4>Result</h4><p>✅ ${S.cats.length&&S.objs.some(o=>rule(o)[1]=='?')?'All materials were chosen. Mapping: Plastic→Plastic, Glass→Glass, Metal→Metal, Other→Needs Review.':'No material question was needed for this scene.'}</p></div></div>`);fin();return}
+ const o=S.objs[i];setSim(`<div class="two">${L}<div class="pnl dlg"><h4>Material selection</h4><p style="font-size:18px">${ico(o)} What is the material of this <b>${o}</b>?</p><div class="bar">${['Plastic','Glass','Metal','Other'].map(m=>`<button class="btn" onclick="mat(${i},'${m}')">${m}</button>`).join('')}</div><p class="mut" style="font-size:12px">Object Detection knows the object's class (${o}), not its material – so we ask. "Other" → Needs Review.</p></div></div>`)}
+/* Stage 5 */
+function resp(){return S.objs.map((o,i)=>{const c=cat(i),f=INFO[c];return `${i+1}. ${o.toUpperCase()}\n• What it is: the detected object is a ${o}.\n• Category: ${c}\n• Recyclable: ${f[0]}\n• How to prepare: ${f[1]}\n• Environmental benefit: ${f[2]}\n`}).join('\n')}
+function r5(){setSim(`<div class="two" style="position:relative"><div class="pkt">📄 RecyclingReport</div><div class="pnl"><h4>RecyclingReport</h4><pre>Detected Items:\n${S.objs.map((o,i)=>`(Object: ${o} - Category: ${cat(i)})`).join('\n')}</pre><div class="note">The system sends the complete RecyclingReport to ChatGPT in one request, instead of sending each object separately.</div></div><div class="pnl"><h4>🤖 ChatGPT (simulated)</h4><div class="chat" id="ch"></div><div class="note">Illustrative response – not a real API call.</div></div></div>`);
+ T(()=>ty($('ch'),resp(),0,()=>fin()),1900)}
+/* Stage 6 */
+function r6(){S.score=0;S.idx=0;
+ setSim(`<div class="pnl"><h4>Score table</h4><table><tr><th>#</th><th>Object</th><th>Category</th><th>Points</th></tr>${S.objs.map((o,i)=>`<tr class="hid" id="t${i}"><td>${i+1}</td><td>${ico(o)} ${o}</td><td>${bd(cat(i))}</td><td><b>${PTS[cat(i)]}</b></td></tr>`).join('')}</table><div class="tot">Total Score = <b id="ts">0</b></div><p class="mut" style="font-size:13px">Paper 10 · Plastic 10 · Metal 15 · Glass 15 · Organic 5 · Electronic 0 · Not a waste item 0 · Needs Review 0. RecyclingScore starts at 0 when the green flag is clicked.</p><div class="bc"><span id="c1" class="on">calculate score</span>→<span id="c2">finish calculation</span>→<span id="c3">show score (next stage)</span></div></div>`);
+ S.objs.forEach((o,i)=>T(()=>{S.idx=i+1;S.score+=PTS[cat(i)];$('t'+i).className='show';$('ts').textContent=S.score;upd()},700+i*1100));
+ T(()=>{$('c2').classList.add('on');fin()},900+S.objs.length*1100)}
+/* Stage 7 */
+function cnt(k){$('sc').textContent=Math.round(S.score*k/20);if(k<20)T(()=>cnt(k+1),60);else fin()}
+function r7(){S.sess=S.score;setSim(`<div class="pnl"><div class="bc"><span class="on">calculate score</span>→<span class="on">finish calculation</span>→<span class="on">show score</span></div><div class="score" id="sc">0</div><p style="text-align:center" class="mut">RecyclingScore is copied into SessionScore = ${S.sess}. The score is shown only after the calculation has finished.</p></div>`);T(()=>cnt(1),500)}
+/* Stage 8 */
+function r8(){const fresh=!S.saved;if(fresh){S.pid=10000+Math.floor(Math.random()*90000);S.line=`Process ID: ${S.pid} : Recycling Report: Detected Items: ${rep()} = Recycling Score: ${S.sess}`;H.push(S.line);S.saved=true}
+ setSim(`<div class="pnl"><h4>Process ID (random 10000–99999)</h4><div class="score" style="font-size:70px" id="pi">00000</div><p class="mut" style="font-size:13px">The ID is randomly generated and is not guaranteed to be unique.</p><h4>New line added to RecyclingHistory</h4><div class="row in" id="ln" style="opacity:0"><i>${H.length}</i><span>${S.line}</span></div></div>`);
+ for(let k=0;k<8;k++)T(()=>$('pi').textContent=10000+Math.floor(Math.random()*90000),k*140);
+ T(()=>{$('pi').textContent=S.pid;$('ln').style.opacity=1;upd()},1250);T(()=>fin(),2000)}
+/* Stage 9 */
+function viewH(){$('hl').innerHTML=H.length?H.map((l,i)=>`<div class="row"><i>${i+1}</i><span>${l}</span></div>`).join(''):'<p class="mut">History is empty.</p>'}
+function askClear(){$('cf').innerHTML=`<div class="pnl dlg">Clear all ${H.length} history entries?<div class="bar" style="margin-top:8px"><button class="btn bad" onclick="H=[];$('cf').innerHTML='';viewH()">Yes, clear</button><button class="btn" onclick="$('cf').innerHTML=''">Cancel</button></div></div>`}
+function r9(){setSim(`<div class="pnl"><h4>RecyclingHistory</h4><div class="bar"><button class="btn pri" onclick="viewH()">View History</button><button class="btn bad" onclick="askClear()">Clear History</button></div><div id="cf"></div><div class="lst" id="hl"></div><p class="mut" style="font-size:13px">Clicking the green flag again does NOT clear this list – only Clear History does. Use "Restart Simulation" to run another operation and watch the list grow.</p></div>`);viewH();fin()}
+/* Final */
+function r10(){setSim(`<div class="pnl" style="text-align:center"><h2 style="margin:0">Recycle AI – <span style="color:var(--g)">Smart Recycling Assistant</span></h2><div class="sum"><span>📷 Camera</span>→<span>🎯 Object Detection</span>→<span>🗂️ Classification</span>→<span>🤖 ChatGPT</span>→<span>🧮 Recycling Score</span>→<span>📜 Recycling History</span></div><div style="text-align:left"><h4>Final sample report</h4><pre>${S.line||rep()}</pre><div class="tot">Recycling Score = <b>${S.sess}</b></div></div><div class="leg" style="text-align:left;margin:14px 0"><div>✅ <b>Implemented in the project:</b> camera + Object Detection, DetectedObjects / WasteCategories lists, IF rules, material question, one ChatGPT request, scoring rules, RecyclingHistory with View / Clear.</div><div>🎬 <b>Educational simulation only:</b> the camera feed, sample objects, confidence %, and the AI response text.</div><div>🔜 <b>Future / coming soon:</b> Electronic Waste recycling (currently scored 0).</div></div><button class="btn pri" onclick="newOp()">Restart Project</button></div>`);fin()}
+const STEPS=[
+{en:'PictoBlox turns on the camera and analyzes the image for 5 seconds.',ar:'في المرحلة دي الكاميرا بتبدأ تحلل الصورة، والـ Object Detection بيحاول يتعرف على كل عنصر موجود قدامه. هنا الكاميرا مجرد محاكاة، مفيش وصول لكاميرا حقيقية.',inp:'Camera image',out:'Analyzed image',tag:'Simulation – no real webcam',run:r0},
+{en:'Object Detection finds each object, draws a Bounding Box and gives its class name.',ar:'الـ Object Detection بيرسم Bounding Box حوالين كل عنصر ويكتب اسم الـ class بتاعه. نسبة الـ confidence هنا للعرض بس. جربي تغيري الـ Scene أو تضيفي وتمسحي عناصر.',inp:'Analyzed image',out:'Class names',tag:'Implemented · confidence % is visual only',run:r1},
+{en:'A Loop reads class of object (CurrentIndex) and adds it to the DetectedObjects list.',ar:'بنعمل Loop على كل العناصر: ObjectCount فيه العدد، والـ CurrentIndex بيبدأ من 1، وكل اسم بيتضاف في List اسمها DetectedObjects.',inp:'Detected objects',out:'DetectedObjects list',tag:'Implemented in the project',run:r2},
+{en:'Each item gets a category with IF / ELSE rules. WasteCategories stays aligned with DetectedObjects by index.',ar:'بعد ما نعرف اسم العنصر، بنبدأ نحدد نوع المخلفات اللي بينتمي ليها. لاحظي إن كل عنصر في DetectedObjects ليه تصنيف بنفس رقم الـ Index في WasteCategories.',inp:'DetectedObjects',out:'WasteCategories',tag:'Implemented in the project',run:r3},
+{en:'Kitchen items need the material from the user, because detection only knows the class, not the material.',ar:'الـ Object Detection بيعرف اسم الـ class بس، مش الخامة. عشان كده بنسأل المستخدم: Plastic ولا Glass ولا Metal ولا Other؟ ولو اختار Other بيبقى Needs Review.',inp:'Items waiting for material',out:'Complete WasteCategories',tag:'Implemented in the project',run:r4},
+{en:'The whole RecyclingReport goes to ChatGPT in one request. The reply shown here is only an example.',ar:'بنبعت الـ RecyclingReport كله لـ ChatGPT في Request واحد بدل ما نبعت كل عنصر لوحده. والرد اللي بيظهر هنا مجرد مثال توضيحي مش API call حقيقي.',inp:'RecyclingReport',out:'AI recycling advice',tag:'Implemented · response text is illustrative',run:r5},
+{en:'The score is added item by item using the point rules. RecyclingScore starts at 0.',ar:'الـ RecyclingScore بيبدأ من صفر لما نضغط على العلم الأخضر. بنلف على كل عنصر ونضيف النقط حسب الـ Category، والـ CurrentIndex بيحدد دور العنصر.',inp:'Categories',out:'RecyclingScore',tag:'Implemented in the project',run:r6},
+{en:'After the finish calculation broadcast, the score is shown.',ar:'السكور مبيظهرش غير بعد ما الـ Broadcast بتاع finish calculation يتبعت. يعني الحساب يخلص الأول وبعدين نعرض النتيجة.',inp:'RecyclingScore',out:'Score on screen',tag:'Implemented in the project',run:r7},
+{en:'One line with a random Process ID is added to the RecyclingHistory list.',ar:'كل عملية بتتحفظ في سطر واحد في List اسمها RecyclingHistory. الـ Process ID رقم عشوائي من 10000 لـ 99999، وممكن يتكرر.',inp:'Report + Score',out:'New history line',tag:'Implemented in the project',run:r8},
+{en:'View History shows all saved lines. Clear History deletes them after confirmation.',ar:'View History بيعرض السطور المحفوظة، وClear History بيمسحها بعد ما نأكد. والعلم الأخضر مبيمسحش الـ History.',inp:'RecyclingHistory',out:'Displayed or cleared list',tag:'Implemented in the project',run:r9},
+{en:'The full journey from camera to history, with a sample report and score.',ar:'كده شفنا الرحلة كلها: Camera ثم Object Detection ثم Classification ثم ChatGPT ثم Recycling Score ثم Recycling History.',inp:'Whole project',out:'Summary',tag:'Summary',run:r10}];
+reset();render();
+</script></body></html>
